@@ -114,65 +114,26 @@ class AdivinarNumero {
     +---------------------+
     """;
 
+    String[] todasLasTarjetas = {tarjeta1, tarjeta2, tarjeta3, tarjeta4, tarjeta5, tarjeta6, tarjeta7};
+
     System.out.print("Piensa un número del 0 al 99, para que adivine y (1 empezar / 2 cancelar): ");
     respuesta = scanner.nextInt();
+
     if (respuesta == 1) {
       
-      primerNumero = 1;
-      System.out.print(tarjeta1);
-      System.out.print(PREGUNTA + ": ");
-      respuesta = scanner.nextInt();
-      if (respuesta == 1) {
-        numeroPorAdivinar = numeroPorAdivinar + primerNumero;
+      for (int i = 0; i < todasLasTarjetas.length; i++) {
+        
+        int valorTarjeta = (int) Math.pow(2, i); 
+        
+        System.out.print(todasLasTarjetas[i]);
+        System.out.print(PREGUNTA + ": ");
+        respuesta = scanner.nextInt();
+
+        if (respuesta == 1) {
+          numeroPorAdivinar += valorTarjeta;
+        }
       }
 
-      primerNumero = 2;
-      System.out.print(tarjeta2);
-      System.out.print(PREGUNTA + ": ");
-      respuesta = scanner.nextInt();
-      if (respuesta == 1) {
-        numeroPorAdivinar = numeroPorAdivinar + primerNumero;
-      }
-
-      primerNumero = 4;
-      System.out.print(tarjeta3);
-      System.out.print(PREGUNTA + ": ");
-      respuesta = scanner.nextInt();
-      if (respuesta == 1) {
-        numeroPorAdivinar = numeroPorAdivinar + primerNumero;
-      }
-
-      primerNumero = 8;
-      System.out.print(tarjeta4);
-      System.out.print(PREGUNTA + ": ");
-      respuesta = scanner.nextInt();
-      if (respuesta == 1) {
-        numeroPorAdivinar = numeroPorAdivinar + primerNumero;
-      }
-
-      primerNumero = 16;
-      System.out.print(tarjeta5);
-      System.out.print(PREGUNTA + ": ");
-      respuesta = scanner.nextInt();
-      if (respuesta == 1) {
-        numeroPorAdivinar = numeroPorAdivinar + primerNumero;
-      }
-
-      primerNumero = 32;
-      System.out.print(tarjeta6);
-      System.out.print(PREGUNTA + ": ");
-      respuesta = scanner.nextInt();
-      if (respuesta == 1) {
-        numeroPorAdivinar = numeroPorAdivinar + primerNumero;
-      }
-
-      primerNumero = 64;
-      System.out.print(tarjeta7);
-      System.out.print(PREGUNTA + ": ");
-      respuesta = scanner.nextInt();
-      if (respuesta == 1) {
-        numeroPorAdivinar = numeroPorAdivinar + primerNumero;
-      }
       System.out.println("Su número es " + numeroPorAdivinar);
     } else {
         System.out.print("Hasta la próxima entonces");
