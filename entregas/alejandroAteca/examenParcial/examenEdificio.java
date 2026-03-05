@@ -45,8 +45,12 @@ public class ExamenEdificio {
             } else {
               boolean lightOn = Math.random() < 0.5;
               boolean windowOpened = Math.random() < 0.5;
-              String windowState =
-                (lightOn ? (windowOpened ? WINDOW_OPENED_ON : WINDOW_CLOSED_ON) : (windowOpened ? WINDOW_OPENED_OFF : WINDOW_CLOSED));
+              String windowState;
+              if (lightOn) {
+                  windowState = windowOpened ? WINDOW_OPENED_ON : WINDOW_CLOSED_ON;
+              } else {
+                  windowState = windowOpened ? WINDOW_OPENED_OFF : WINDOW_CLOSED;
+              }
 
               System.out.print(windowState);
 
