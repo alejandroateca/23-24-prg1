@@ -1,6 +1,6 @@
-package entregas.alejandroAteca.examenParcial;
+package entregas.alejandroAteca.ExamenParcial;
 
-public class examenEdificio {
+public class ExamenEdificio {
 
   public static void main(String[] args) {
     final String WINDOW_CLOSED = ":[ ]:";
